@@ -1,0 +1,67 @@
+@page "{id:int}"
+@model Net10.Razor.Rest.IssueBoard.Pages.Issues.EditModel
+@{
+    ViewData["Title"] = "課題内容編集";
+}
+
+<h2>課題内容編集</h2>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+@if (Model.Issue is not null)
+{
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">記入者氏名</label>
+            <input type="text" class="form-control" value="@Model.Issue.AuthorName" readonly />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">登録日時</label>
+            <input type="text" class="form-control" value="@Model.Issue.CreatedAt.ToString("yyyy/MM/dd HH:mm")" readonly />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Category" class="form-label">カテゴリ名</label>
+            <input asp-for="Input.Category" class="form-control" maxlength="30" />
+            <span asp-validation-for="Input.Category" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Title" class="form-label">課題タイトル</label>
+            <input asp-for="Input.Title" class="form-control" maxlength="100" />
+            <span asp-validation-for="Input.Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Description" class="form-label">課題の文面</label>
+            <textarea asp-for="Input.Description" class="form-control" rows="5" maxlength="2000"></textarea>
+            <span asp-validation-for="Input.Description" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Status" class="form-label">現在の状況</label>
+            <select asp-for="Input.Status" asp-items="Model.StatusOptions" class="form-select"></select>
+            <span asp-validation-for="Input.Status" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Resolution" class="form-label">解決の文面</label>
+            <textarea asp-for="Input.Resolution" class="form-control" rows="5" maxlength="2000"></textarea>
+            <span asp-validation-for="Input.Resolution" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.ResolverName" class="form-label">解決担当者名</label>
+            <input asp-for="Input.ResolverName" class="form-control" maxlength="50" />
+            <span asp-validation-for="Input.ResolverName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">最終結果日時</label>
+            <input type="text" class="form-control" value="@(Model.Issue.ResolvedAt?.ToString("yyyy/MM/dd HH:mm"))" readonly />
+            <small class="text-muted">更新時に自動設定されます</small>
+        </div>
+        <button type="submit" class="btn btn-primary">更新</button>
+        <a asp-page="Detail" asp-route-id="@Model.Issue.Id" class="btn btn-secondary ms-2">戻る</a>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
